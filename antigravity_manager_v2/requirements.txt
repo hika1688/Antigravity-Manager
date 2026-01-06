@@ -1,0 +1,4 @@
+customtkinter>=5.2.0
+requests>=2.31.0
+PySocks>=1.7.1
+psutil>=5.9.0
