@@ -9,14 +9,19 @@ from datetime import datetime
 from pathlib import Path
 from tkinter import filedialog, messagebox
 
-try:
-    import customtkinter as ctk
-except ImportError:  # pragma: no cover
-    raise SystemExit("缺少依赖 customtkinter，请先安装 requirements.txt 中的依赖。")
+if __package__ is None:
+    import sys
 
-from .data_store import Account, DataStore
-from .db_injector import inject_token
-from .oauth_api import (
+    package_root = Path(__file__).resolve().parent.parent
+    if str(package_root) not in sys.path:
+        sys.path.insert(0, str(package_root))
+    __package__ = "antigravity_manager_v2"
+
+import customtkinter as ctk
+
+from antigravity_manager_v2.data_store import Account, DataStore
+from antigravity_manager_v2.db_injector import inject_token
+from antigravity_manager_v2.oauth_api import (
     OAuthServer,
     build_auth_url,
     exchange_code_for_token,
@@ -24,7 +29,11 @@ from .oauth_api import (
     fetch_user_info,
     refresh_access_token,
 )
-from .process_utils import find_antigravity_executable, launch_antigravity, terminate_antigravity
+from antigravity_manager_v2.process_utils import (
+    find_antigravity_executable,
+    launch_antigravity,
+    terminate_antigravity,
+)
 
 
 OAUTH_REDIRECT_URI = "http://localhost:10101"
