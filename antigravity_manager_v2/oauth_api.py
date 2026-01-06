@@ -15,7 +15,6 @@ DEFAULT_SCOPES = [
     "openid",
     "email",
     "profile",
-    "https://www.googleapis.com/auth/cloud-platform.read-only",
 ]
 
 
@@ -66,7 +65,11 @@ class OAuthServer:
 
 def build_auth_url(client_id: str, redirect_uri: str, scopes: list[str] | None = None) -> str:
     if scopes is None:
-        scopes = DEFAULT_SCOPES
+        env_scopes = os.getenv("ANTIGRAVITY_OAUTH_SCOPES", "").strip()
+        if env_scopes:
+            scopes = [item for item in env_scopes.replace(",", " ").split() if item]
+        else:
+            scopes = DEFAULT_SCOPES
     params = {
         "client_id": client_id,
         "redirect_uri": redirect_uri,
